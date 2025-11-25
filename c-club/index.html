@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Innovators Club - Official Page</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    html{
+    scroll-behavior: smooth;
+}
+        /* Custom styles for the Inter font and a smooth background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Light gray background */
+        }
+        /* Custom accent color */
+        .club-primary {
+            background-color: #000000; /* Dark Blue */
+        }
+        .club-text-primary {
+            color: #000000;s
+        }
+        /* Smooth transition for the mobile menu height */
+        .mobile-menu-transition {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .mobile-menu-open {
+            max-height: 500px; /* Arbitrarily large height to allow content */
+        }
+        
+        img{
+            height: 70px;
+            width: 70px;
+        }
+        a{
+            background-color: rgb(147, 147, 147);
+        }
+        a:hover{
+           color: rgb(0, 0, 0);
+           background-color: rgb(255, 255, 255);
+        }
+    
+        .fit{
+            padding: 22px;
+            background-color: rgb(0, 0, 0);
+            margin: 15px;
+            margin-bottom: 100px;
+            border-radius: 15px;
+            color: rgb(255, 255, 255);
+            border: solid black;
+            h4{
+                color: rgb(255, 255, 255);
+            }
+        }
+        .fit strong{
+            padding: 15px;
+            color: rgb(0, 0, 0);
+            
+        }
+        .fit h1{
+            padding: 8px;
+        }
+       span{
+        color:red;
+       }
+       
+       #insta a{
+         background-color: black;
+
+          
+         color: white;
+         padding: 20px;
+         border-radius: 60px;
+        
+
+       }
+       #space{
+        height: 100px;
+       }
+       
+       #book{
+         
+        background-color: rgb(20, 20, 20);
+       
+        margin-bottom: 45px;
+        border-radius: 20px;
+    
+    }
+
+        #book a{
+         
+        background-color: red;
+        border-radius: 45px;
+
+       }
+
+
+
+
+       #details{
+        border: solid rgb(255, 255, 255);
+        background-color: #000000;
+        h3{
+            color: #f8fafc;
+        }
+        border-radius: 20px;
+
+        #sunil{
+            background-color: rgb(255, 255, 255);
+            border: solid rgb(255, 255, 255) 1px;
+            
+            h4{
+              color: rgb(0, 0, 0);
+            }
+            p{
+              color: rgb(0, 0, 0);
+            }
+        }
+       }
+
+
+
+
+       #vision{
+        border: solid black;
+        background-color: #000000;
+        color: rgb(255, 255, 255);
+        h3{
+            color: #f8fafc;
+        }
+        border-radius: 20px;
+        
+        svg{
+background-color: #f8fafc;
+        }
+       }
+
+
+
+
+
+
+       #mission{
+        border: solid black;
+        background-color: #000000;
+        color: rgb(255, 255, 255);
+        border-radius: 20px;
+        h3{
+            color: #f8fafc;
+        }
+        svg{
+background-color: #f8fafc;
+        }
+        
+       }
+
+       #mobile-menu{
+        a{
+            background-color: white;
+            color: black;
+        }
+       }
+       
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation (Now includes a toggle button for mobile menu) -->
+    <header class="club-primary text-white shadow-lg sticky top-0 z-10">
+        <!-- Top Row: Logo and Menu Button -->
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            
+            <!-- Club Logo & Name -->
+            <div class="flex items-center space-x-3">
+                <!-- Placeholder Logo (Inline SVG) -->
+
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-300" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 22h20L12 2zm0 4.76L16.27 16H7.73L12 6.76z"/>
+                </svg> -->
+
+                <img src="logo-removebg-preview.png" alt="">
+
+                <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">Civitronicz</h1>
+            </div>
+            
+            <!-- Hamburger Button (Visible only on mobile/small screens) -->
+            <button id="menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-white-800 transition duration-300 focus:outline-none focus:ring-2 focus:ring--300" aria-label="Toggle navigation menu">
+                <!-- Hamburger Icon -->
+                <svg id="icon-menu" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+                <!-- Close Icon (Hidden by default) -->
+                <svg id="icon-close" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <!-- Desktop Navigation Links (Always visible on medium screens and up) -->
+            <nav class="hidden md:flex md:space-x-4">
+                <a href="#vision" class="px-4 py-2 hover:text--300 transition duration-300 rounded-lg hover:bg-white-800 ">Vision & Mission</a>
+                <a href="#details" class="px-4 py-2 hover:text--300 transition duration-300 rounded-lg hover:bg-white-800" >Club Details</a>
+                <a href="#eligibility" class="px-4 py-2 hover:text--300 transition duration-300 rounded-lg hover:bg-white-800" >Eligibility</a>
+               <a href="https://docs.google.com/forms/d/e/1FAIpQLScBVNv6NODqP-33Ut1nN5J7IU8qkzGaeNXW19GyBAW6K3BZqQ/viewform?usp=dialog" target="_blank" class="px-4 py-2 text-blue-900 font-semibold rounded-lg shadow-md hover:bg-blue-1000 transition duration-300" style="background-color: rgb(255, 255, 255);">Join Now!</a>
+
+            </nav>
+        </div>
+
+        <!-- Mobile Menu Container (Hidden by default, toggled by JS) -->
+        <div id="mobile-menu" class="md:hidden mobile-menu-transition">
+            <nav class="flex flex-col space-y-2 py-3 px-4 text-center">
+                <a href="#vision" class="py-2 hover:text--300 transition duration-300 rounded-lg " onclick="closeMenu()">Vision & Mission</a>
+                <a href="#details" class="py-2 hover:text--300 transition duration-300 rounded-lg " onclick="closeMenu()">Club Details</a>
+                <a href="#eligibility" class="py-2 hover:text--300 transition duration-300 rounded-lg " onclick="closeMenu()">Eligibility</a>
+                
+                <!-- Mobile Join Button -->
+                
+                <a  href="https://docs.google.com/forms/d/e/1FAIpQLScBVNv6NODqP-33Ut1nN5J7IU8qkzGaeNXW19GyBAW6K3BZqQ/viewform?usp=dialog" target="_blank" class="mt-4 px-4 py-3 bg-yellow-400 text-white-900 font-semibold rounded-lg shadow-md hover:bg-yellow-500 transition duration-300" onclick="closeMenu()" style="background-color: rgb(255, 255, 255); color:black;">Join Now!</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-12 md:py-20">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-16">
+            <!-- Text size optimized for phone: 4xl on mobile, scales up to 6xl -->
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold club-text-primary mb-4"><span>C</span>ivitronicz</h2>
+            <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto" style="color: black;">"The pulse of the structure, echoed in digital rhythms"</p>
+        </section>
+
+        <!-- Vision and Mission Section -->
+        <section  class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            
+            <!-- Vision Card -->
+            <div id="vision" class="bg-red p-6 sm:p-8 rounded-xl shadow-xl border-t-4 border-black-900 hover:shadow-2xl transition duration-300">
+                <div class="flex items-center mb-4 club-text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 sm:h-8 sm:w-8 mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21L12 17.27z"/>
+                    </svg>
+                    <h3 class="text-xl sm:text-2xl font-bold">Our Vision</h3>
+                </div>
+                <p class="text-base sm:text--700">Prepare students with skills and experiences essential to lead in the digital transformation of civil infrastructure globally. The vision is to establish a leading student club recognized for pioneering advancements in civil engineering technology and innovation
+            </div>
+
+            <!-- Mission Card -->
+            <div id="mission"class="bg-white p-6 sm:p-8 rounded-xl shadow-xl border-t-4 border-black-400 hover:shadow-2xl transition duration-300">
+                <div class="flex items-center mb-4 club-text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 sm:h-8 sm:w-8 mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13 3v6h8V3h-8zm0 18h8V11h-8v10zM3 21h8v-6H3v6zm0-8h8V3H3v13z"/>
+                    </svg>
+                    <h3 class="text-xl sm:text-2xl font-bold">Our Mission</h3>
+                </div>
+                <p class="text-base sm:text--700">To be The Civil Innovation Hub, dedicated to bridging theoretical Civil Engineering principles with high-tech solutions like AI, Robotics, and IoT, specifically tailored to India's unique environment and infrastructure.<br>
+
+Goal: To cultivate a generation of technically proficient engineers by pioneering electronic and technological solutions that revolutionize the practice of Civil Engineering, focusing on Civil Engineering Technology, Gadget Innovation, and AI/ML Application.</p>
+            </div>
+        </section>
+
+        <!-- Club Details Section -->
+        <section id="details" class="bg-gray-000 p-8 md:p-12 rounded-xl shadow-inner mb-16">
+            <h3 class="text-2xl sm:text-3xl font-extrabold club-text-primary mb-6 text-center">Club Details & Activities</h3>
+            
+            <!-- Cards now stack nicely on very small screens (1 column), then move to 2, then 3 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Detail Card 1 -->
+                <div id="sunil" class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800">Once per Semester </h4>
+                    <p class="text-sm sm:text-base text-gray-600">Drone Mapping & AI Object Detection
+Remote Sensing, Computer Vision, and Image Analysis.</p>
+                </div>
+                
+                <!-- Detail Card 2 -->
+                <div id="sunil" class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800">Annual Hackathon</h4>
+                    <p class="text-sm sm:text-base text-gray-600">Techno-Expo/Demo Day.
+Prototyping, Presentation, & Industry Interface.</p>
+                </div>
+                
+                <!-- Detail Card 3 -->
+                <div id="sunil" class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800">Mentorship Program</h4>
+                    <p class="text-sm sm:text-base text-gray-600">IoT, Sensor Prototyping, & Data Capture Workshop
+Electronics, Coding (Python/C++), Structured Data-logging.</p>
+            </div>
+        </section>
+<h3 class="text-2xl sm:text-3xl font-extrabold club-text-primary mb-6 text-center">Eligibility</h3>
+        <div class="fit" id=eligibility >
+                        
+            <center>
+                
+                   <br>
+                   <br>
+                  <h4 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800">Current Students:</h4>
+                  
+                   <h1>All enrolled undergraduate students are welcome, regardless of major</h1>
+                 <img src="icons8-arrow-down-100.png" alt="">
+                  
+                    <h4 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800">Enthusiasm for Innovation:</h4>
+                  <h1>A genuine interest in technology, entrepreneurship, or creative projects is key.</h1>
+<img src="icons8-arrow-down-100.png" alt="">
+                  
+                    <h4 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800">Commitment to Collaboration:</h4>
+                  <h1>Willingness to⇨ activelyparticipate in projects and support fellow members.</h1>
+<img src="iicons8-arrow-down-100.png" alt="">
+                
+                    <!-- <h4 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800">No Prior Experience Needed:</h4>
+                  <h1>We welcome absolute beginners ready to learn!</h1> -->
+                  <br>
+                   <br>
+                    
+            </center>
+        </div>
+
+        <center><button id="insta"><a href="https://www.instagram.com/civitronicz_bmsit?utm_source=qr&igsh=NjU1ZnNlMXMwODg3" id >Instagram</a></button> 
+           
+        <button id="insta"><a href="https://www.instagram.com/civitronicz_bmsit?utm_source=qr&igsh=NjU1ZnNlMXMwODg3" id >Linkedin</a></button> </center>
+        <div id="space"></div>
+      
+
+
+
+
+
+
+        <!-- Call to Action / Link Section -->
+        <section id="book" class="text-center py-10 sm:py-12 club-primary rounded-xl shadow-2xl">
+            <!-- Text size optimized for phone -->
+            <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Innovate?</h3>
+            <p class="text-base sm:text-xl text-green-100 mb-8 px-4">Click the link below to sign up and start your journey with us.</p>
+            
+            <!-- Key Link: Large tap target for mobile -->
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScBVNv6NODqP-33Ut1nN5J7IU8qkzGaeNXW19GyBAW6K3BZqQ/viewform?usp=dialog" target="_blank" class="inline-block px-8 sm:px-5 py-3 sm:py-4 text-xl sm:text-2xl bg-white-400 text--900 font-extrabold rounded-full shadow-lg transform hover:scale-105 transition duration-300 ease-in-out hover:bg--300" style="background-color: rgb(255, 255, 255); padding: 15px;">
+                Register for the Club Here!
+            </a>
+            <p class="text-xs sm:text-sm text-blue-300 mt-4"> </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-6 text-center">
+            <p class="text-sm">&copy; 2024 The Innovators Club. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', toggleMenu);
+
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+            
+            // Toggle the visibility and transition class
+            mobileMenu.classList.toggle('mobile-menu-open');
+            
+            // Toggle icons
+            iconMenu.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        }
+
+        function closeMenu() {
+             // For use when a navigation link is clicked inside the mobile menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+
+            mobileMenu.classList.remove('mobile-menu-open');
+            iconMenu.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
